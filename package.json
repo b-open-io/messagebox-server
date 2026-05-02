@@ -1,8 +1,15 @@
 {
-  "name": "messagebox-server",
+  "name": "@bopen-io/messagebox-server",
   "version": "1.1.5",
   "main": "./out/src/index.js",
   "type": "module",
+  "files": [
+    "out/",
+    "src/migrations/",
+    "src/templates/",
+    "knexfile.ts",
+    "knexfile.d.ts"
+  ],
   "scripts": {
     "start": "node out/src/index.js",
     "dev": "nodemon --inspect --watch .env --watch src --exec tsx src/index.ts",
@@ -13,7 +20,8 @@
     "test:watch": "node --experimental-vm-modules node_modules/jest/bin/jest.js --config=jest.config.mjs --watch",
     "lint": "ts-standard --fix .",
     "clean": "rimraf dist node_modules && npm install",
-    "prebuild": "rimraf dist"
+    "prebuild": "rimraf dist",
+    "prepublishOnly": "bun run build"
   },
   "keywords": [],
   "author": "",
